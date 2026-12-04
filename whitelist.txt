@@ -44,6 +44,10 @@ discover.com
 tt.omtrdc.net
 report.dfs.glassboxdigital.io
 
+# DuckDuckGo
+duckduckgo.com
+ac.duckduckgo.com
+
 # Epic Games
 eulatracking-public-service-prod.ol.epicgames.com
 delivers.dtignite.com
