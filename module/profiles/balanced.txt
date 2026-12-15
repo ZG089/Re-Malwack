@@ -1,10 +1,7 @@
-# Balanced Profile Hosts Sources
-# DESC: Simple Castle-grade protection for everyday use.
+# Balanced Profile Hosts Sources (Re-Malwack Next)
+# DESC: Balanced protection for most devices.
 https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts # StevenBlack Unified hosts
-https://hagezi-mirror.dnsbunker.org/hosts/multi.txt # Hagezi Multi-Normal hosts
-https://badmojr.github.io/1Hosts/Lite/hosts.txt # 1Hosts Lite
-https://raw.githubusercontent.com/r-a-y/mobile-hosts/master/AdguardDNS.txt # Adguard DNS
+https://hagezi-mirror.dnsbunker.org/hosts/multi.txt # Hagezi Multi/Normal (hosts)
+https://big.oisd.nl/ # OISD Big
 https://raw.githubusercontent.com/r-a-y/mobile-hosts/refs/heads/master/AdguardMobileAds.txt # Adguard Mobile Ads
 https://raw.githubusercontent.com/r-a-y/mobile-hosts/refs/heads/master/AdguardMobileSpyware.txt # Adguard Mobile Spyware
-https://hosts.rem01gaming.dev/adblock # Rem01Gaming AdBlock
-

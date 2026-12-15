@@ -1,4 +1,4 @@
-rm -rf /data/adb/Re-Malwack /data/adb/*/bin/rmlwk
+rm -rf /data/adb/Re-Malwack-Next /data/adb/*/bin/rmlwk
 if [ -f $INFO ]; then
     while read LINE; do
         if [ "$(echo -n $LINE | tail -c 1)" == "~" ]; then

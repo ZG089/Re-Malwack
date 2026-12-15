@@ -1,8 +1,8 @@
-# ====== Re-Malwack Action script ======
+# ====== Re-Malwack-Next Action script ======
 
 # ====== Variables ======
-MODDIR="/data/adb/modules/Re-Malwack"
-persist_dir="/data/adb/Re-Malwack"
+MODDIR="/data/adb/modules/Re-Malwack-Next"
+persist_dir="/data/adb/Re-Malwack-Next"
 
 # load config file
 . "$persist_dir/config.sh"

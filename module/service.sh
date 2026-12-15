@@ -1,10 +1,10 @@
 #!/system/bin/sh
-# This is the service script of Re-Malwack
+# This is the service script of Re-Malwack-Next
 # It is executed during device boot
 
 # =========== Variables ===========
 MODDIR="${0%/*}"
-persist_dir="/data/adb/Re-Malwack"
+persist_dir="/data/adb/Re-Malwack-Next"
 zn_module_dir="/data/adb/modules/hostsredirect"
 system_hosts="/system/etc/hosts"
 is_zn_detected=0
@@ -16,7 +16,7 @@ LOGFILE="$persist_dir/logs/service.log"
 rmlwkExec=true
 
 # =========== Functions ===========
-# Load Re-Malwack core functions
+# Load Re-Malwack-Next core functions
 . "$MODDIR/rmlwk_functions.sh"
 
 # Detect cron provider
@@ -54,7 +54,7 @@ exec 2>>"$persist_dir/logs/service.log"
 # 4.1 - Log module version and service start
 version=$(grep '^version=' "$MODDIR/module.prop" | cut -d= -f2-)
 log_message INFO "service.sh Started"
-log_message INFO "Re-Malwack Version: $version"
+log_message INFO "Re-Malwack-Next Version: $version"
 
 # 5 - Check if zygisk host redirect module is enabled
 if [ -d "$zn_module_dir" ] && [ ! -f "$zn_module_dir/disable" ] && [ ! -f "$zn_module_dir/remove" ]; then
@@ -188,7 +188,7 @@ else
                 [ "$custom_entries" -gt 0 ] && status_msg="$status_msg | Custom rules: $custom_entries"
                 [ -n "$enabled_blocklists" ] && status_msg="$status_msg | Enabled Blocklists:$enabled_blocklists"
 
-                sed -i 's/^name=.*/name=Re-Malwack | Not just a normal ad-blocker module ✨/' "$MODDIR/module.prop"
+                sed -i 's/^name=.*/name=Re-Malwack-Next | Not just a normal ad-blocker module ✨/' "$MODDIR/module.prop"
                 sed -i 's/^banner=.*/banner=banner.png/' "$MODDIR/module.prop"
             fi
         fi

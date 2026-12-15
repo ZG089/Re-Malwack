@@ -4,7 +4,7 @@
 # Side notes: Literally everything in this module relies on this script you're checking right now.
 # customize.sh (installer script), action script and even WebUI!
 # Now enjoy reading the code
-# - ZG089, Founder of Re-Malwack.
+# - ZG089, Founder of Re-Malwack-Next.
 
 # patch works:
 # shellcheck disable=SC2112
@@ -15,7 +15,7 @@
 # global vars
 quiet_mode=0
 is_zn_detected=0
-persist_dir="/data/adb/Re-Malwack"
+persist_dir="/data/adb/Re-Malwack-Next"
 zn_module_dir="/data/adb/modules/hostsredirect"
 REALPATH=$(readlink -f "$0")
 MODDIR=$(dirname "$REALPATH")
@@ -88,7 +88,7 @@ fi
 ############################### TODOS! DON'T EDIT ANY ONE OF THESE
 
 # 6 - log module version
-log_message "Running Re-Malwack version $version"
+log_message "Running Re-Malwack-Next version $version"
 
 user_profiles=""
 for p in "$persist_dir/profiles/"*.txt; do
@@ -259,8 +259,8 @@ case "$(tolower "$1")" in
             echo "[*] Enabling DNS Logging..."
             log_message "Enabling DNS Logging"
             grep -q "^dns_logging=" "$persist_dir/config.sh" && sed -i 's/^dns_logging=.*/dns_logging=1/' "$persist_dir/config.sh"
-            if [ -d "/data/adb/modules/Re-Malwack/zygisk_opt" ]; then
-                mv "/data/adb/modules/Re-Malwack/zygisk_opt" "/data/adb/modules/Re-Malwack/zygisk"
+            if [ -d "/data/adb/modules/Re-Malwack-Next/zygisk_opt" ]; then
+                mv "/data/adb/modules/Re-Malwack-Next/zygisk_opt" "/data/adb/modules/Re-Malwack-Next/zygisk"
             fi
             touch "$persist_dir/logs/dns.log"
             chmod 666 "$persist_dir/logs/dns.log"
@@ -276,8 +276,8 @@ case "$(tolower "$1")" in
             echo "[*] Disabling DNS Logging..."
             log_message "Disabling DNS Logging"
             grep -q "^dns_logging=" "$persist_dir/config.sh" && sed -i 's/^dns_logging=.*/dns_logging=0/' "$persist_dir/config.sh"
-            if [ -d "/data/adb/modules/Re-Malwack/zygisk" ]; then
-                mv "/data/adb/modules/Re-Malwack/zygisk" "/data/adb/modules/Re-Malwack/zygisk_opt"
+            if [ -d "/data/adb/modules/Re-Malwack-Next/zygisk" ]; then
+                mv "/data/adb/modules/Re-Malwack-Next/zygisk" "/data/adb/modules/Re-Malwack-Next/zygisk_opt"
             fi
             touch "$persist_dir/reboot_required"
             echo "[✓] DNS logging disabled. Please reboot your device."
@@ -1034,7 +1034,7 @@ case "$(tolower "$1")" in
         awk '!/^#|^$/' $persist_dir/sources.txt | grep http > /dev/null || abort "No hosts sources were found, Aborting."
         is_protection_paused && abort "Ad-block is paused. Please resume before running this command."
 
-        [ -d /data/adb/modules/Re-Malwack ] && echo "[*] Upgrading Anti-Ads fortress 🏰" && log_message "Updating protections..."
+        [ -d /data/adb/modules/Re-Malwack-Next ] && echo "[*] Upgrading Anti-Ads fortress 🏰" && log_message "Updating protections..."
         check_internet
         combined_file="${tmp_hosts}_all"
         > "$combined_file"
@@ -1130,7 +1130,7 @@ case "$(tolower "$1")" in
         refresh_blocked_counts
         update_status
         log_message SUCCESS "Successfully updated all hosts."
-        [ ! "$MODDIR" = "/data/adb/modules_update/Re-Malwack" ] && echo "[✓] Everything is now Good!"
+        [ ! "$MODDIR" = "/data/adb/modules_update/Re-Malwack-Next" ] && echo "[✓] Everything is now Good!"
         end_time=$(get_current_time)
         log_duration "Updating hosts" "$start_time" "$end_time"
         ;;

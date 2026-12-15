@@ -1,7 +1,6 @@
-# Lite Profile Hosts Sources
-# DESC: Light protection for devices with low resources.
+# Lite Profile Hosts Sources (Re-Malwack Next)
+# DESC: Light protection for low-resource devices.
 https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts # StevenBlack Unified hosts
-https://hagezi-mirror.dnsbunker.org/hosts/light.txt # Hagezi Light hosts
+https://hagezi-mirror.dnsbunker.org/hosts/light.txt # Hagezi Light (hosts)
 https://raw.githubusercontent.com/r-a-y/mobile-hosts/refs/heads/master/AdguardMobileAds.txt # Adguard Mobile Ads
-https://raw.githubusercontent.com/r-a-y/mobile-hosts/refs/heads/master/AdguardMobileSpyware.txt # Adguard Mobile Spyware
-
+https://blocklistproject.github.io/Lists/ads.txt # BlocklistProject - Ads

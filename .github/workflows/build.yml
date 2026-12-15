@@ -121,7 +121,7 @@ jobs:
           BRANCH_NAME="${GITHUB_REF_NAME}"
           VERSION=$(jq -r .version update.json)
           TEST_BUILD_ID="${COMMIT_HASH}@${BRANCH_NAME}"
-          ZIP_NAME="Re-Malwack_${VERSION}-${TEST_BUILD_ID}"
+          ZIP_NAME="Re-Malwack-Next_${VERSION}-${TEST_BUILD_ID}"
           
           COMMIT_USERNAME="${{ github.event.head_commit.author.username }}"
           [ -z "$COMMIT_USERNAME" ] && COMMIT_USERNAME="${{ github.actor }}"

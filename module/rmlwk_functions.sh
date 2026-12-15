@@ -59,6 +59,24 @@ host_process() {
     awk '
         /^[[:space:]]*#/ || /^[[:space:]]*$/ { next }
         {
+            line=$0
+            # Strip leading/trailing whitespace
+            gsub(/^[[:space:]]+|[[:space:]]+$/, "", line)
+            # AdBlock-style: ||domain^
+            if (line ~ /^\|\|/) {
+                d=line
+                sub(/^\|\|/, "", d)
+                sub(/\^.*/, "", d)
+                if (d != "") print "0.0.0.0 " d
+                next
+            }
+            # Plain domain (no IP)
+            if (line !~ /^[0-9]/) {
+                # remove trailing ^ if present
+                sub(/\^$/, "", line)
+                if (line ~ /\./) print "0.0.0.0 " line
+                next
+            }
             ip   = $1
             host = $2
             if (host ~ /localhost/) {
@@ -101,7 +119,7 @@ refresh_blocked_counts() {
 setConfigProperty()
 {
     file="$3"
-    [ -z "$file" ] && file="/data/adb/Re-Malwack/config.sh"
+    [ -z "$file" ] && file="/data/adb/Re-Malwack-Next/config.sh"
     sed -i "s/^$1=.*/$1=$2/" $file;
     # pray to god that we don't fail.
 }
@@ -109,7 +127,7 @@ setConfigProperty()
 getConfigProperty() 
 {
     file="$2"
-    [ -z "$file" ] && file="/data/adb/Re-Malwack/config.sh"
+    [ -z "$file" ] && file="/data/adb/Re-Malwack-Next/config.sh"
     grep -m 1 "^$1=" "$file" 2>/dev/null | cut -d= -f2- | tr -d '\r'
 }
 # helper functions: - ikuyo
@@ -313,10 +331,10 @@ export_logs() {
     if echo "$VERSION" | grep -q "\-test.*(.*@.*)"; then
         base_version=$(echo "$VERSION" | sed 's/-test.*//')
         build_id=$(echo "$VERSION" | sed 's/.*(\(.*\)).*/\1/' | sed 's/\//_/g')
-        tarFileName="Re-Malwack_${base_version}-${build_id}_logs_${LOG_DATE}.tgz"
+        tarFileName="Re-Malwack-Next_${base_version}-${build_id}_logs_${LOG_DATE}.tgz"
     else
         clean_version=$(echo "$VERSION" | sed 's/\//_/g')
-        tarFileName="Re-Malwack_${clean_version}_logs_${LOG_DATE}.tgz"
+        tarFileName="Re-Malwack-Next_${clean_version}_logs_${LOG_DATE}.tgz"
     fi
     log_message SUCCESS "Logs are going to be saved in: /sdcard/Download/$tarFileName"
     tar -czf "/sdcard/Download/$tarFileName" -C "$persist_dir" logs
@@ -344,8 +362,8 @@ install_hosts() {
     log_message "Fetching module's repo whitelist files"
     # Update hosts for global whitelist
     mkdir -p "$persist_dir/cache/whitelist"
-    fetch "$persist_dir/cache/whitelist/whitelist.txt" https://raw.githubusercontent.com/ZG089/Re-Malwack/main/whitelist.txt
-    fetch "$persist_dir/cache/whitelist/social_whitelist.txt" https://raw.githubusercontent.com/ZG089/Re-Malwack/main/social_whitelist.txt
+    fetch "$persist_dir/cache/whitelist/whitelist.txt" https://raw.githubusercontent.com/daekydev/Re-Malwack-Next/main/whitelist.txt
+    fetch "$persist_dir/cache/whitelist/social_whitelist.txt" https://raw.githubusercontent.com/daekydev/Re-Malwack-Next/main/social_whitelist.txt
     log_message "Starting to install $type hosts."
     # Prepare original hosts
     cp -f $hosts_file "${tmp_hosts}0"
@@ -619,7 +637,7 @@ fetch_blocklist() {
             [ -n "$url" ] && fetch "${cache_hosts}3" "$url"
             ;;
         safebrowsing)
-            fetch "${cache_hosts}1" "https://raw.githubusercontent.com/Re-Malwack/hosts/refs/heads/main/blocklists/safebrowsing.txt"
+            fetch "${cache_hosts}1" "https://raw.githubusercontent.com/StevenBlack/hosts/master/alternates/malware-only/hosts"
             ;;
     esac
     wait
@@ -719,7 +737,7 @@ update_status() {
     log_message "Last hosts file update was in: $last_mod"
 
     # System hosts count
-    [ ! -d "/data/adb/modules/Re-Malwack" ] && log_message "First install detected (module directory missing)."
+    [ ! -d "/data/adb/modules/Re-Malwack-Next" ] && log_message "First install detected (module directory missing)."
 
     # Module hosts count
     blocked_sys=$(cat "$persist_dir/counts/blocked_sys.count" 2>/dev/null)
@@ -813,7 +831,7 @@ update_status() {
                 [ "$whitelist_count" -gt 0 ] && status_msg="$status_msg | Whitelist: $whitelist_count"
                 [ "$custom_entries" -gt 0 ] && status_msg="$status_msg | Custom rules: $custom_entries"
                 [ -n "$enabled_blocklists" ] && status_msg="$status_msg | Enabled Blocklists:$enabled_blocklists"
-                setConfigProperty "name" "Re-Malwack | Not just a normal ad-blocker module ✨" "$MODDIR/module.prop"
+                setConfigProperty "name" "Re-Malwack-Next | Not just a normal ad-blocker module ✨" "$MODDIR/module.prop"
                 setConfigProperty "banner" "banner=banner.png" "$MODDIR/module.prop"
             fi
         fi
@@ -853,15 +871,15 @@ auto_update_fallback() {
     FALLBACK_SCRIPT="$persist_dir/auto_update_fallback.sh"
     cat > "$FALLBACK_SCRIPT" << 'EOF'
 #!/system/bin/sh
-LOGFILE="/data/adb/Re-Malwack/logs/auto_update-fallback.log"
+LOGFILE="/data/adb/Re-Malwack-Next/logs/auto_update-fallback.log"
 PID=$$
-echo $PID > /data/adb/Re-Malwack/logs/auto_update.pid
+echo $PID > /data/adb/Re-Malwack-Next/logs/auto_update.pid
 echo "[$(date '+%Y-%m-%d %H:%M:%S')] - Fallback auto update script started with PID $PID" >> "$LOGFILE" 2>&1
 while true; do
     sleep 86400 # Sleep for 24 hours
     {
         echo "[$(date '+%Y-%m-%d %H:%M:%S')] - Auto-update check started"
-        if sh /data/adb/modules/Re-Malwack/rmlwk.sh --update-hosts --quiet 2>&1; then
+        if sh /data/adb/modules/Re-Malwack-Next/rmlwk.sh --update-hosts --quiet 2>&1; then
             echo "[$(date '+%Y-%m-%d %H:%M:%S')] - Auto update completed successfully"
         else
             echo "[$(date '+%Y-%m-%d %H:%M:%S')] - Auto update failed"
@@ -888,7 +906,7 @@ EOF
 enable_auto_update() {
     JOB_DIR="$persist_dir/auto_update"
     JOB_FILE="$JOB_DIR/root"
-    CRON_JOB="0 */12 * * * ( sh /data/adb/modules/Re-Malwack/rmlwk.sh --update-hosts --quiet 2>&1 || echo \"Auto-update failed at \$(date)\" ) >> /data/adb/Re-Malwack/logs/auto_update-cron.log"
+    CRON_JOB="0 */12 * * * ( sh /data/adb/modules/Re-Malwack-Next/rmlwk.sh --update-hosts --quiet 2>&1 || echo \"Auto-update failed at \$(date)\" ) >> /data/adb/Re-Malwack-Next/logs/auto_update-cron.log"
     PATH=/data/adb/ap/bin:/data/adb/ksu/bin:/data/adb/magisk:/data/data/com.termux/files/usr/bin:$PATH
     local start_time
     start_time=$(get_current_time)
@@ -926,7 +944,7 @@ enable_auto_update() {
         auto_update_fallback
         log_message SUCCESS "Fallback auto update script started."
     fi
-    setConfigProperty "daily_update" "1" "/data/adb/Re-Malwack/config.sh"
+    setConfigProperty "daily_update" "1" "/data/adb/Re-Malwack-Next/config.sh"
     log_message SUCCESS "Auto update has been enabled."
     local end_time
     end_time=$(get_current_time)
@@ -969,7 +987,7 @@ disable_auto_update() {
         log_message "Fallback auto update script stopped and removed."
     fi
 
-    setConfigProperty "daily_update" "0" "/data/adb/Re-Malwack/config.sh"
+    setConfigProperty "daily_update" "0" "/data/adb/Re-Malwack-Next/config.sh"
     local end_time
     end_time=$(get_current_time)
     log_message SUCCESS "Auto update has been disabled."

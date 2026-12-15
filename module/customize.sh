@@ -4,7 +4,7 @@ ui_print '        / /_/ / __ `__ \/ / | /| / / //_/'
 ui_print '       / _, _/ / / / / / /| |/ |/ / ,<   '
 ui_print '      /_/ |_/_/ /_/ /_/_/ |__/|__/_/|_|  '                   
 ui_print " "
-ui_print "   Welcome to Re-Malwack installation wizard!"
+ui_print "   Welcome to Re-Malwack-Next installation wizard!"
 sleep 0.2
 ui_print ""
 ui_print " ----------------------------------"
@@ -53,8 +53,8 @@ $BOOTMODE || abort "[!] Not supported to install in recovery"
 pm list packages | grep -q org.adaway && abort "[✗] Adaway detected, Please uninstall to prevent conflicts, backup your setup optionally before uninstalling in case you want to import your setup."
 
 # Add a persistent directory to save configuration
-ui_print "[*] Preparing Re-Malwack environment"
-persistent_dir="/data/adb/Re-Malwack"
+ui_print "[*] Preparing Re-Malwack-Next environment"
+persistent_dir="/data/adb/Re-Malwack-Next"
 config_file="$persistent_dir/config.sh"
 if [ ! -d "$persistent_dir" ]; then # if persistent directory not created (first install)
     mkdir -p "$persistent_dir"
@@ -282,7 +282,7 @@ mv -f "$persistent_dir/sources.txt.tmp" "$persistent_dir/sources.txt"
 }
 
 # Check if hosts file exists so that we can migrate it
-if [ -s /data/adb/modules/Re-Malwack/system/etc/hosts ]; then
+if [ -s /data/adb/modules/Re-Malwack-Next/system/etc/hosts ]; then
     ui_print "[*] migrating existing hosts file to module directory"
     ui_print " "
     ui_print "################## NOTE ##################"
@@ -290,7 +290,7 @@ if [ -s /data/adb/modules/Re-Malwack/system/etc/hosts ]; then
     ui_print "[i] Please update hosts manually to apply the new profile updates."
     ui_print "############################################"
     ui_print " "
-    mv -f /data/adb/modules/Re-Malwack/system/etc/hosts $MODPATH/system/etc/hosts
+    mv -f /data/adb/modules/Re-Malwack-Next/system/etc/hosts $MODPATH/system/etc/hosts
     status_msg="Status: Reboot required to apply module updates 🔃"
     sed -i "s/^description=.*/description=$status_msg/" "$MODPATH/module.prop"
 # Otherwise, initialize hosts (first-time installation or missing hosts file)
@@ -307,16 +307,16 @@ else
                 # Extract base version commit hash & branch (ex: 5ex77xx@main) from version string
                 base_version=$(echo "$module_version" | sed 's/-test.*//')
                 build_id=$(echo "$module_version" | sed 's/.*(\(.*\)).*/\1/' | sed 's/\//_/g')
-                tarFileName="/sdcard/Download/Re-Malwack_${base_version}-${build_id}_install_log_$(date +%Y-%m-%d_%H%M%S).tgz"
+                tarFileName="/sdcard/Download/Re-Malwack-Next_${base_version}-${build_id}_install_log_$(date +%Y-%m-%d_%H%M%S).tgz"
             else
                 # Regular release version
                 clean_version=$(echo "$module_version" | sed 's/\//_/g')
-                tarFileName="/sdcard/Download/Re-Malwack_${clean_version}_install_log_$(date +%Y-%m-%d_%H%M%S).tgz"
+                tarFileName="/sdcard/Download/Re-Malwack-Next_${clean_version}_install_log_$(date +%Y-%m-%d_%H%M%S).tgz"
             fi
             # Bundle all logs and zip them
             tar -czvf "${tarFileName}" --exclude="$persistent_dir" -C $persistent_dir logs
             # cleanup in case of failure
-            rm -rf /data/adb/Re-Malwack 2>/dev/null
+            rm -rf /data/adb/Re-Malwack-Next 2>/dev/null
             abort "[i] Logs are saved in ${tarFileName}"
         fi
         status_msg="Status: Reboot required to apply changes 🔃 (First time install)"

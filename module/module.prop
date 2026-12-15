@@ -1,10 +1,10 @@
-id=Re-Malwack
-name=Re-Malwack | Not just a normal ad-blocker module ✨
-version=v8.2
-versionCode=820
+id=Re-Malwack-Next
+name=Re-Malwack-Next | Not just a normal ad-blocker module ✨
+version=v9.0
+versionCode=900
 author=ZG089
 description=A fully-fledged ad-block module. Contains all your needs ✨
-updateJson=https://raw.githubusercontent.com/ZG089/Re-Malwack/main/update.json
+updateJson=https://raw.githubusercontent.com/daekydev/Re-Malwack-Next/main/update.json
 support=https://t.me/Re_Malwack
 donate=https://buymeacoffee.com/zg089
 banner=banner.png

@@ -1,12 +1,12 @@
 #!/system/bin/sh
-# Re-Malwack Import Sources Script
+# Re-Malwack-Next Import Sources Script
 # ALL respect for the developers of the mentioned modules/apps in this script.
-# ZG089, Re-Malwack founder.
+# ZG089, Re-Malwack-Next founder.
 
 # ====== Variables ======
 ABI="$(getprop ro.product.cpu.abi)"
 PATH="$MODPATH/bin/$ABI:$PATH"
-persistent_dir="/data/adb/Re-Malwack"
+persistent_dir="/data/adb/Re-Malwack-Next"
 adaway_json="/sdcard/Download/adaway-backup.json"
 import_done=0
 
@@ -40,7 +40,7 @@ bindhosts_import() {
 
     case "$choice" in
         1)
-            ui_print "[*] Replacing Re-Malwack setup with bindhosts setup..."
+            ui_print "[*] Replacing Re-Malwack-Next setup with bindhosts setup..."
             echo " " > "$dest_sources"
             sources_to_add=$(grep -Ev '^[[:space:]]*#|^[[:space:]]*$' "$bindhosts_sources")
             echo "$sources_to_add" > "$dest_sources"
@@ -180,7 +180,7 @@ for module in /data/adb/modules/*; do
     module_name="$(grep_prop name "${module}/module.prop")"
     # skip if we got into our own module or any other module that 
     # is disabled already.
-    if [ "${module_id}" == "Re-Malwack" ] || [ -f "/data/adb/modules/$module_id/disable" ] || [ ! -f "/data/adb/modules/$module_id/system/etc/hosts" ]; then
+    if [ "${module_id}" == "Re-Malwack-Next" ] || [ -f "/data/adb/modules/$module_id/disable" ] || [ ! -f "/data/adb/modules/$module_id/system/etc/hosts" ]; then
         continue;
     fi
     # force disable systemless hosts module

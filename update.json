@@ -1,6 +1,6 @@
 {
-  "version": "v8.2",
-  "versionCode": 820,
-  "zipUrl": "https://github.com/ZG089/Re-Malwack/releases/download/v8.2/Re-Malwack_v8.2.zip",
-  "changelog": "https://raw.githubusercontent.com/ZG089/Re-Malwack/main/changelog.md"
+  "version": "v9.0",
+  "versionCode": 900,
+  "zipUrl": "https://github.com/daekydev/Re-Malwack-Next/releases/download/v9.0/Re-Malwack-Next_v9.0.zip",
+  "changelog": "https://raw.githubusercontent.com/daekydev/Re-Malwack-Next/main/changelog.md"
 }

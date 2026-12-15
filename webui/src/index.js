@@ -2,8 +2,8 @@ import { spawn, exec, toast, getPackagesInfo } from 'kernelsu-alt';
 import '@material/web/all.js';
 import ReMalwareIcon from './assets/Re-Malware.svg?raw';
 
-const basePath = "/data/adb/Re-Malwack";
-const modulePath = "/data/adb/modules/Re-Malwack";
+const basePath = "/data/adb/Re-Malwack-Next";
+const modulePath = "/data/adb/modules/Re-Malwack-Next";
 const CONFIG_PATH = `${basePath}/config.sh`;
 
 const filePaths = {
@@ -31,7 +31,7 @@ let isShellRunning = false;
 // Link redirect
 const links = [
     { element: 'telegram', url: 'https://t.me/Re_Malwack' },
-    { element: 'github', url: 'https://github.com/ZG089/Re-Malwack' },
+    { element: 'github', url: 'https://github.com/daekydev/Re-Malwack-Next' },
     { element: 'xda', url: 'https://xdaforums.com/t/re-malwack-revival-of-malwack-module.4690049/' },
     { element: 'sponsor', url: 'https://buymeacoffee.com/zg089' }
 ];
@@ -200,7 +200,7 @@ async function getStatus() {
     const disableText = document.getElementById('disable-text');
     const idleWarningBox = document.getElementById('idle-warning-box');
 
-    const result = await exec("cat /data/adb/Re-Malwack/counts/blocked_mod.count");
+    const result = await exec("cat /data/adb/Re-Malwack-Next/counts/blocked_mod.count");
 
     const idleCheck = await exec(`[ -f "${basePath}/mode_ready" ]`);
     if (idleWarningBox) {
@@ -703,7 +703,7 @@ async function exportSettings(targetDir) {
         String(now.getHours()).padStart(2, '0') +
         String(now.getMinutes()).padStart(2, '0') +
         String(now.getSeconds()).padStart(2, '0');
-    const targetPath = `${targetDir}/Re-Malwack-settings_${logDate}.tar.gz`;
+    const targetPath = `${targetDir}/Re-Malwack-Next-settings_${logDate}.tar.gz`;
     const result = await exec(
         `cd ${basePath} && tar -czf "${targetPath}" --exclude='./logs' --exclude='./logs/*' --exclude='./counts' --exclude='./counts/*' . 2>/dev/null || exit 1`
     );
@@ -1563,7 +1563,7 @@ function setupPrank() {
     const today = new Date();
     if (today.getMonth() !== 3 || today.getDate() !== 1) {
         // Not April 1st, revert Easter Egg changes if any
-        document.getElementById('module-name').textContent = "Re-Malwack";
+        document.getElementById('module-name').textContent = "Re-Malwack-Next";
         const statusText = document.getElementById('status-text');
         if (statusText && statusText.previousElementSibling && statusText.previousElementSibling.textContent === "Allowed Ads") {
             statusText.previousElementSibling.textContent = "Blocked Entries";

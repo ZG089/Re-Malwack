@@ -30,7 +30,7 @@ jobs:
         run: |
           VERSION="${{ github.event.inputs.tag }}"
           VERSIONCODE="${{ github.event.inputs.versionCode }}"
-          ZIP_NAME="Re-Malwack_${VERSION}"
+          ZIP_NAME="Re-Malwack-Next_${VERSION}"
           REPO="${{ github.repository }}"
           DL_URL="https://github.com/${REPO}/releases/download/${VERSION}/${ZIP_NAME}.zip"
           echo "ZIP_NAME=$ZIP_NAME" >> $GITHUB_ENV
@@ -72,7 +72,7 @@ jobs:
           
       - name: Update README.md version badge
         run: |
-          sed -i 's|^\[!\[Module Version\].*|[![Module Version](https://img.shields.io/badge/Module_Version-'"${VERSION}"'-44cc11?style=for-the-badge)](https://github.com/ZG089/Re-Malwack/releases/tag/'"${VERSION}"')|g' README.md
+          sed -i 's|^\[!\[Module Version\].*|[![Module Version](https://img.shields.io/badge/Module_Version-'"${VERSION}"'-44cc11?style=for-the-badge)](https://github.com/daekydev/Re-Malwack-Next/releases/tag/'"${VERSION}"')|g' README.md
           echo "Updated README.md:"
           grep "Module Version" README.md
       
@@ -106,7 +106,7 @@ jobs:
           echo "" >> $GITHUB_ENV
 
           # Inline badges with links
-          echo "[![Telegram Support group](https://img.shields.io/badge/Re--Malwack_Community-252850?style=for-the-badge&color=blue&logo=telegram&logoColor=white)](https://t.me/Re_Malwack) [![Discord Server](https://img.shields.io/discord/1463971306054881302?style=for-the-badge&logo=discord&label=Re-Malwack%20Community&color=7289da&logoColor=white)](https://discord.gg/6fgQCJWY2F) [![XDA Support thread](https://img.shields.io/badge/XDA_Support_thread-252850?style=for-the-badge&color=gray&logo=xdadevelopers)](https://xdaforums.com/t/re-malwack-revival-of-malwack-module.4690049/) [![Projects Channel on Telegram](https://img.shields.io/badge/Follow_Channel-ZGX_Projects-252850?style=for-the-badge&color=blue&logo=telegram)](https://t.me/zgx_projects)" >> $GITHUB_ENV
+          echo "[![Telegram Support group](https://img.shields.io/badge/Re--Malwack_Community-252850?style=for-the-badge&color=blue&logo=telegram&logoColor=white)](https://t.me/Re_Malwack) [![Discord Server](https://img.shields.io/discord/1463971306054881302?style=for-the-badge&logo=discord&label=Re-Malwack-Next%20Community&color=7289da&logoColor=white)](https://discord.gg/6fgQCJWY2F) [![XDA Support thread](https://img.shields.io/badge/XDA_Support_thread-252850?style=for-the-badge&color=gray&logo=xdadevelopers)](https://xdaforums.com/t/re-malwack-revival-of-malwack-module.4690049/) [![Projects Channel on Telegram](https://img.shields.io/badge/Follow_Channel-ZGX_Projects-252850?style=for-the-badge&color=blue&logo=telegram)](https://t.me/zgx_projects)" >> $GITHUB_ENV
           
           # Spacing
           echo "" >> $GITHUB_ENV
@@ -176,13 +176,13 @@ jobs:
           
           (Changelog was truncated. Read the full release notes on GitHub!)"
           fi
-          CAPTION="🚨 *New Re-Malwack Update Released!*  
+          CAPTION="🚨 *New Re-Malwack-Next Update Released!*  
           > Version: *${VERSION}*
           \`\`\`
           What's new? 👀:
           ${CHANGELOG} ${TRUNCATED_MSG}
           \`\`\`
-          🔗 Download: [Github](https://github.com/${{ github.repository }}/releases/latest) | [MMRL](https://mmrl.dev/repository/zguectZGR/Re-Malwack)
+          🔗 Download: [Github](https://github.com/${{ github.repository }}/releases/latest) | [MMRL](https://mmrl.dev/repository/zguectZGR/Re-Malwack-Next)
           🌐 @zgx\_projects x @Re\_Malwack
           ☕ [Support Development](https://buymeacoffee.com/zg089)"
           curl -sS "https://api.telegram.org/bot$BOT_TOKEN/sendPhoto" \
@@ -206,13 +206,13 @@ jobs:
           
           (Changelog was truncated. Read the full release notes on GitHub!)"
           fi
-          CAPTION="*Re-Malwack | New Update ✨*
+          CAPTION="*Re-Malwack-Next | New Update ✨*
           > Version: *${VERSION}*
           \`\`\`
           What's new? 👀:
           ${CHANGELOG} ${TRUNCATED_MSG}
           \`\`\`
-          🔗 Download: [Github](https://github.com/${{ github.repository }}/releases/latest) | [MMRL](https://mmrl.dev/repository/zguectZGR/Re-Malwack)
+          🔗 Download: [Github](https://github.com/${{ github.repository }}/releases/latest) | [MMRL](https://mmrl.dev/repository/zguectZGR/Re-Malwack-Next)
           ☕ [Support Development](https://buymeacoffee.com/zg089)"
           curl -sS "https://api.telegram.org/bot$BOT_TOKEN/sendPhoto" \
             -F chat_id="$CHANNEL_ID" \
