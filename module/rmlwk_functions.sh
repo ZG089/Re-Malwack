@@ -593,6 +593,7 @@ fetch_blocklist() {
         porn)
             fetch "${cache_hosts}1" "https://raw.githubusercontent.com/StevenBlack/hosts/master/alternates/porn-only/hosts"
             fetch "${cache_hosts}2" "https://raw.githubusercontent.com/4skinSkywalker/Anti-Porn-HOSTS-File/refs/heads/master/HOSTS.txt"
+            fetch "${cache_hosts}3" "https://netapi.com/api2/netapi-adult-strict-hosts.txt"
             ;;
         gambling)
             fetch "${cache_hosts}1" "https://raw.githubusercontent.com/StevenBlack/hosts/master/alternates/gambling-only/hosts"
